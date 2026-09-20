@@ -83,10 +83,11 @@ export const getShopMenuData = unstable_cache(
         productCategories: { nodes: ShopMenuCategory[] };
       }>({
         query: GET_CATEGORIES_TREE,
+        fetchPolicy: "no-cache",
         context: {
           fetchOptions: {
-            cache: "force-cache",
-            next: { revalidate: SHOP_MENU_REVALIDATE_SECONDS },
+            // Only the outer unstable_cache owns the five-minute lifetime.
+            cache: "no-store",
           },
         },
       });
@@ -95,10 +96,10 @@ export const getShopMenuData = unstable_cache(
         pwbBrands: { nodes: PwbBrandNode[] };
       }>({
         query: GET_PWB_BRANDS,
+        fetchPolicy: "no-cache",
         context: {
           fetchOptions: {
-            cache: "force-cache",
-            next: { revalidate: SHOP_MENU_REVALIDATE_SECONDS },
+            cache: "no-store",
           },
         },
       });

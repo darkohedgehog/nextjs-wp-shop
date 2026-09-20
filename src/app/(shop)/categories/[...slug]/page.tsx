@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { createHash } from "node:crypto";
+import { cache } from "react";
 import { client } from "@/lib/apollo-client";
 import { gql } from "@apollo/client";
 
@@ -182,19 +184,15 @@ function normalizeCategoryData(raw: CategoryDataRaw): { productCategory: Categor
 }
 
 // --------------------
-// Small cache (metadata + page render)
-// Cache-ujemo RAW data, pa normalizujemo na izlazu.
+// Deduplicate metadata + page reads within one render, never across requests.
+// Next's fetch cache owns the five-minute lifetime; Apollo must not hide expiry.
 // --------------------
-const categoryTreeCache = new Map<string, Promise<CategoryDataRaw>>();
-
-function getCategoryTreeCached(parentSlug: string): Promise<CategoryDataRaw> {
-  const existing = categoryTreeCache.get(parentSlug);
-  if (existing) return existing;
-
-  const p = client
+const getCategoryTreeCached = cache((parentSlug: string): Promise<CategoryDataRaw> => {
+  return client
     .query<CategoryDataRaw>({
       query: GET_CATEGORY_TREE,
       variables: { slug: parentSlug },
+      fetchPolicy: "no-cache",
       context: {
         fetchOptions: {
           next: { revalidate: 300 },
@@ -203,10 +201,7 @@ function getCategoryTreeCached(parentSlug: string): Promise<CategoryDataRaw> {
       },
     })
     .then((res) => res.data ?? {});
-
-  categoryTreeCache.set(parentSlug, p);
-  return p;
-}
+});
 
 // --------------------
 // generateMetadata
@@ -355,6 +350,7 @@ export default async function CategorySlugPage({
     const prodRes = await client.query<ProductsData>({
       query: GET_PRODUCTS_BY_CATEGORY,
       variables: { categoryId: currentCat.databaseId, after: null },
+      fetchPolicy: "no-cache",
       context: {
         fetchOptions: {
           next: { revalidate: 300 },
@@ -370,6 +366,11 @@ export default async function CategorySlugPage({
     initialPageInfo =
       productsData?.pageInfo ?? { endCursor: null, hasNextPage: false };
   }
+
+  // Reset client pagination only when the category or its initial data changes.
+  const productsKey = createHash("sha256")
+    .update(JSON.stringify([currentCat.databaseId, products, initialPageInfo]))
+    .digest("hex");
 
   return (
     <ShopShell searchParams={resolvedSearchParams}>
@@ -394,6 +395,7 @@ export default async function CategorySlugPage({
           </div>
         ) : (
           <CategoryProductsClient
+            key={productsKey}
             initialProducts={products}
             initialPageInfo={initialPageInfo}
             categoryId={currentCat.databaseId}

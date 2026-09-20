@@ -41,10 +41,11 @@ const getTopCategories = unstable_cache(
   async () => {
     const { data } = await client.query<CategoriesData>({
       query: GET_TOP_CATEGORIES,
+      fetchPolicy: 'no-cache',
       context: {
         fetchOptions: {
-          next: { revalidate: 300 }, // ⏱️ revalidiraj na 5 min
-          cache: 'force-cache',
+          // The outer unstable_cache owns the TTL; always refresh its source.
+          cache: 'no-store',
         },
       },
     });
