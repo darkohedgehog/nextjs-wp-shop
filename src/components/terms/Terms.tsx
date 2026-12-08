@@ -1,3 +1,4 @@
+import Link from "next/link";
 
 export default function Terms() {
   return (
@@ -62,7 +63,7 @@ export default function Terms() {
                 Naručivanje
               </h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                Proizvodi se naručuju putem košarice i narudžbe su neopozive.{" "}
+                Proizvodi se naručuju putem košarice.{" "}
                 Ukoliko prodavatelj nije u mogućnosti isporučiti sve naručene
                 proizvode, isporučit će raspoložive te o tome obavijestiti Kupca
                 e-mailom ili telefonom s naznakom isporuke preostalih
@@ -125,43 +126,105 @@ export default function Terms() {
                 platiti pouzećem prilikom dostave proizvoda, uplatom na
                 Prodavateljev žiro-račun ili karticom.
               </p>
-              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                U slučaju da Kupac naruči proizvode i odbije ih primiti,
-                Prodavatelj ima pravo tražiti od Kupca nadoknadu poštanskih i
-                vlastitih manipulativnih troškova.
-              </p>
             </section>
 
-            {/* POVRAT / REKLAMACIJE */}
+            {/* JEDNOSTRANI RASKID UGOVORA */}
             <section className="mt-8 space-y-3">
               <h2 className="text-lg font-semibold text-cyan-300">
-                Povrat / Reklamacije
+                Jednostrani raskid ugovora
               </h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                Kupac ima pravo na povrat proizvoda u sljedećim slučajevima:
-              </p>
-              <ul className="ml-4 list-disc space-y-1 text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                <li>isporuka proizvoda koji nisu naručeni</li>
-                <li>
-                  isporuka proizvoda koji ima grešku ili oštećenja koja nisu
-                  nastala u transportu
-                </li>
-                <li>ostali slučajevi sukladno zakonskim okvirima</li>
-              </ul>
-              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                Prodavatelj će odobriti povrat proizvoda Kupcu nakon prijema
-                opravdane reklamacije e-mailom ili telefonski s instrukcijama za
-                povrat proizvoda.
+                Ako ste robu kupili putem web trgovine kao potrošač, ugovor možete
+                jednostrano raskinuti bez navođenja razloga u roku od 14 dana od
+                dana kada ste vi ili osoba koju ste odredili (osim prijevoznika)
+                preuzeli robu. Ako se proizvodi iz iste narudžbe isporučuju
+                odvojeno, rok počinje preuzimanjem posljednjeg proizvoda. Pravo
+                se ne primjenjuje u slučajevima izuzetima zakonom.
               </p>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-                U slučaju povrata proizvoda koji nije nastao propustom
-                Prodavatelja, Kupac snosi sve manipulativne troškove koji su
-                nastali. Povrat robe se vrši najduže u roku{" "}
+                Prije isteka roka pošaljite nedvosmislenu izjavu putem opcije{" "}
+                <Link
+                  href="/withdrawal"
+                  className="font-medium text-cyan-300 underline underline-offset-2"
+                >
+                  Raskid ugovora
+                </Link>{" "}
+                (poveznica je dostupna i u potvrdi narudžbe), e-poštom na{" "}
+                <a
+                  href="mailto:prodaja@zivic-elektro.com"
+                  className="font-medium text-cyan-300 underline underline-offset-2"
+                >
+                  prodaja@zivic-elektro.com
+                </a>{" "}
+                ili poštom na adresu za povrat navedenu niže. Ako zahtjev
+                pošaljete putem webshopa, bez odgađanja ćemo vam e-poštom poslati
+                potvrdu primitka sa sadržajem izjave te datumom i vremenom slanja.
+              </p>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Robu pošaljite ili predajte bez nepotrebnog odgađanja, a
+                najkasnije u roku od 14 dana od dana slanja izjave o raskidu,
+                osim ako smo ponudili da je preuzmemo. Adresa za povrat:{" "}
                 <span className="font-medium text-slate-100">
-                  8 dana od primitka robe
+                  Živić Elektro, Lokvanjski sokak 6, 32000 Vukovar
                 </span>
-                . Nakon primitka povratne robe i evidencije greške, vraćamo
-                iznos uplaćen za robu.
+                .
+              </p>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Kod jednostranog raskida ugovora potrošač snosi samo izravne
+                troškove povrata robe, osim ako smo pristali snositi ih ili vas
+                prije kupnje nismo obavijestili da ih snosite vi. Ako robu zbog
+                njezine prirode nije moguće vratiti običnom poštom, trošak
+                povratnog prijevoza ili procjena njegova najvišeg iznosa
+                navodi se prije kupnje.
+              </p>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Kod raskida cijele narudžbe uplaćeni iznos, uključujući trošak
+                najjeftinije ponuđene standardne dostave, vraćamo bez odgađanja,
+                najkasnije u roku od 14 dana od primitka izjave. Povrat vršimo
+                istim načinom plaćanja, osim ako izričito pristanete na drugi
+                način bez dodatnog troška. Ako nismo ponudili preuzimanje,
+                povrat možemo zadržati dok ne primimo robu ili dokaz da je
+                poslana, ovisno o tome što nastupi prije.
+              </p>
+              <h3 className="text-sm font-semibold text-cyan-500">
+                Primjer obrasca za jednostrani raskid
+              </h3>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Obrazac nije obvezan. Možete kopirati sljedeći tekst te dopuniti
+                podatke o robi i narudžbi:
+              </p>
+              <div className="space-y-1 rounded-lg border border-white/10 p-4 text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                <p>Za: Živić Elektro, Lokvanjski sokak 6, 32000 Vukovar</p>
+                <p>E-pošta: prodaja@zivic-elektro.com</p>
+                <p>
+                  Ovime izjavljujem da jednostrano raskidam ugovor o kupnji
+                  sljedeće robe: [naziv robe].
+                </p>
+                <p>Broj narudžbe: [broj narudžbe]</p>
+                <p>Datum narudžbe i datum primitka: [datumi]</p>
+                <p>Ime i prezime te adresa potrošača: [podaci]</p>
+                <p>Datum i potpis (potpis samo na papiru): [datum/potpis]</p>
+              </div>
+            </section>
+
+            {/* REKLAMACIJE */}
+            <section className="mt-8 space-y-3">
+              <h2 className="text-lg font-semibold text-cyan-300">
+                Reklamacije i pisani prigovori
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Reklamacije zbog oštećenja, nedostatka ili pogrešne isporuke
+                odvojene su od prava na jednostrani raskid bez navođenja razloga.
+                Pisani prigovor možete poslati na{" "}
+                <a
+                  href="mailto:prodaja@zivic-elektro.com"
+                  className="font-medium text-cyan-300 underline underline-offset-2"
+                >
+                  prodaja@zivic-elektro.com
+                </a>
+                . Kod opravdane reklamacije snosimo potrebne troškove
+                preuzimanja radi popravka ili zamjene, odnosno povrata kada se
+                ugovor raskida zbog nedostatka.
               </p>
             </section>
 

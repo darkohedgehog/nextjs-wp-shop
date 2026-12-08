@@ -23,15 +23,38 @@ export default function Complaint() {
               Povrat robe i postupak reklamacija
             </h1>
 
-            {/* UVOD */}
+            {/* REKLAMACIJE I JEDNOSTRANI RASKID */}
             <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
-              Povrat robe se vrši najduže u roku{" "}
-              <span className="font-semibold text-slate-100">
-                8 dana od primitka robe
-              </span>
-              . Nakon našeg primitka robe i evidencije greške vraćamo iznos
-              uplaćen za robu.
+              Ako ste primili pogrešan proizvod ili roba ima nedostatak,
+              pošaljite nam pisani prigovor. Kod opravdane reklamacije snosimo
+              potrebne troškove preuzimanja radi popravka ili zamjene, odnosno
+              povrata kada se ugovor raskida zbog nedostatka.
             </p>
+
+            <section className="mt-8 space-y-3">
+              <h2 className="text-lg font-semibold text-slate-50">
+                Jednostrani raskid kupnje putem webshopa
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-[0.95rem]">
+                Ako ste robu kupili kao potrošač putem webshopa, možete
+                jednostrano raskinuti ugovor bez navođenja razloga u roku od
+                14 dana od primitka robe, osim u slučajevima izuzetima zakonom.
+                Uvjeti povrata, troškovi i adresa navedeni su u{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-cyan-300 underline underline-offset-2"
+                >
+                  Uvjetima kupnje
+                </Link>
+                .
+              </p>
+              <Link
+                href="/withdrawal"
+                className="inline-flex font-medium text-cyan-300 underline underline-offset-2"
+              >
+                Raskid ugovora
+              </Link>
+            </section>
 
             {/* ŠTO TREBA NAPISATI U PRIGOVORU */}
             <section className="mt-8">
@@ -51,7 +74,7 @@ export default function Complaint() {
                 <li>Upišite Vašu e-mail adresu</li>
                 <li>Upišite broj i datum narudžbe</li>
                 <li>Naziv proizvoda</li>
-                <li>Razlog povrata ili reklamacije</li>
+                <li>Opis nedostatka ili razlog prigovora</li>
                 <li>Količinu proizvoda</li>
               </ul>
             </section>
